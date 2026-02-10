@@ -1,0 +1,185 @@
+<?xml version="1.0" ?>
+<!-- Generated using onshape-to-robot -->
+<robot name="arm_robot">
+    <link name="world"/>
+    <joint name="world_joint" type="fixed">
+        <parent link="world"/>
+        <child link="part_11"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+
+    <!-- Link part_11 -->
+    <link name="part_11">
+        <inertial>
+            <origin xyz="0.00579808 4.94168e-18 0.0110128" rpy="0 0 0"/>
+            <mass value="0.123673"/>
+            <inertia ixx="7.34968e-05" ixy="0" ixz="4.31154e-06" iyy="0.000114318" iyz="0" izz="0.000150079"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 -0 0"/>
+            <geometry>
+                <mesh filename="package://arm_description/meshes/part_11.stl"/>
+            </geometry>
+            <material name="part_11_material">
+                <color rgba="1 0.756863 0.054902 1.0"/>
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 -0 0"/>
+            <geometry>
+                <mesh filename="package://arm_description/meshes/part_11.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <!-- Link part_12 -->
+    <link name="part_12">
+        <inertial>
+            <origin xyz="-2.06573e-18 3.59181e-18 -0.004227" rpy="0 0 0"/>
+            <mass value="0.382183"/>
+            <inertia ixx="0.000445686" ixy="2.69127e-18" ixz="7.31719e-22" iyy="0.000520624" iyz="-8.41738e-23" izz="0.000493184"/>
+        </inertial>
+        <visual>
+            <origin xyz="-4.01242e-18 1.96427e-18 -0.036" rpy="-1.54053e-17 -3.06748e-18 -1.5708"/>
+            <geometry>
+                <mesh filename="package://arm_description/meshes/part_12.stl"/>
+            </geometry>
+            <material name="part_12_material">
+                <color rgba="0.941176 0.87451 0.678431 1.0"/>
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="-4.01242e-18 1.96427e-18 -0.036" rpy="-1.54053e-17 -3.06748e-18 -1.5708"/>
+            <geometry>
+                <mesh filename="package://arm_description/meshes/part_12.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <!-- Link part_13 -->
+    <link name="part_13">
+        <inertial>
+            <origin xyz="0.0588969 -2.78281e-18 0.02" rpy="0 0 0"/>
+            <mass value="0.189586"/>
+            <inertia ixx="5.39127e-05" ixy="4.39697e-21" ixz="9.93172e-34" iyy="0.000443134" iyz="4.11846e-33" izz="0.000457764"/>
+        </inertial>
+        <visual>
+            <origin xyz="0.0625 -1.38778e-17 0.01" rpy="6.7364e-30 -3.29183e-30 6.14508e-17"/>
+            <geometry>
+                <mesh filename="package://arm_description/meshes/part_13.stl"/>
+            </geometry>
+            <material name="part_13_material">
+                <color rgba="0.0862745 0.317647 0.690196 1.0"/>
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0.0625 -1.38778e-17 0.01" rpy="6.7364e-30 -3.29183e-30 6.14508e-17"/>
+            <geometry>
+                <mesh filename="package://arm_description/meshes/part_13.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <!-- Link part_14 -->
+    <link name="part_14">
+        <inertial>
+            <origin xyz="0.0163687 0.046212 0.02" rpy="0 0 0"/>
+            <mass value="0.163172"/>
+            <inertia ixx="0.000275744" ixy="-8.35014e-05" ixz="1.10118e-18" iyy="6.95795e-05" iyz="-5.64444e-19" izz="0.000327071"/>
+        </inertial>
+        <visual>
+            <origin xyz="0.0208676 0.0589134 0.03" rpy="3.14159 4.10944e-15 1.23038"/>
+            <geometry>
+                <mesh filename="package://arm_description/meshes/part_14.stl"/>
+            </geometry>
+            <material name="part_14_material">
+                <color rgba="0.615686 0.811765 0.929412 1.0"/>
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0.0208676 0.0589134 0.03" rpy="3.14159 4.10944e-15 1.23038"/>
+            <geometry>
+                <mesh filename="package://arm_description/meshes/part_14.stl"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <!-- Joints -->
+    <joint name="joint3" type="revolute">
+        <origin xyz="0.125 0 0.004" rpy="6.7364e-30 -3.29183e-30 6.14508e-17"/>
+        <parent link="part_13"/>
+        <child link="part_14"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-2.78372" upper="0.340419" effort="10" velocity="1"/>
+        <dynamics damping="0.1" friction="0.1"/>
+    </joint>
+
+    <joint name="joint2" type="revolute">
+        <origin xyz="-0.02 7.24196e-16 0.0284501" rpy="-1.5708 -1.07999 -1.5708"/>
+        <parent link="part_12"/>
+        <child link="part_13"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-2.0616" upper="1.06254" effort="10" velocity="1"/>
+        <dynamics damping="0.1" friction="0.1"/>
+    </joint>
+
+    <joint name="joint1" type="revolute">
+        <origin xyz="0 9.18485e-19 0.05" rpy="0 -0 0"/>
+        <parent link="part_11"/>
+        <child link="part_12"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="0" upper="3.132865" effort="10" velocity="1"/>
+        <dynamics damping="0.1" friction="0.1"/>
+    </joint>
+
+    <!-- Gazebo colors -->
+    <gazebo reference="part_11">
+        <material>Gazebo/Orange</material>
+    </gazebo>
+    <gazebo reference="part_12">
+        <material>Gazebo/Beige</material>
+    </gazebo>
+    <gazebo reference="part_13">
+        <material>Gazebo/Blue</material>
+    </gazebo>
+    <gazebo reference="part_14">
+        <material>Gazebo/SkyBlue</material>
+    </gazebo>
+
+    <!-- ROS 2 Control -->
+    <ros2_control name="GazeboSystem" type="system">
+        <hardware>
+            <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+        </hardware>
+        <joint name="joint1">
+            <command_interface name="position">
+                <param name="min">0</param>
+                <param name="max">3.132865</param>
+            </command_interface>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+        </joint>
+        <joint name="joint2">
+            <command_interface name="position">
+                <param name="min">-2.0616</param>
+                <param name="max">1.06254</param>
+            </command_interface>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+        </joint>
+        <joint name="joint3">
+            <command_interface name="position">
+                <param name="min">-2.78372</param>
+                <param name="max">0.340419</param>
+            </command_interface>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+        </joint>
+    </ros2_control>
+
+    <gazebo>
+        <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">
+            <parameters>$(find arm_gazebo)/config/arm_controllers.yaml</parameters>
+        </plugin>
+    </gazebo>
+</robot>

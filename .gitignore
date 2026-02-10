@@ -1,0 +1,33 @@
+# ROS 2 build artifacts
+build/
+install/
+log/
+
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# IDE settings
+.vscode/
+.idea/
+.project
+.pydevproject
+.settings/
+
+# Onshape to robot credentials and temporary files
+src/onshape_robot/part_*.stl
+src/onshape_robot/*.part
+src/onshape_robot/robot.urdf
+.env
+config.json
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Workspace specific
+*.user
+*.swp
