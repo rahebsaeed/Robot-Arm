@@ -5,6 +5,8 @@ This repository contains the configuration and description for a 3-DOF Robot Arm
 ## 🚀 Overview
 The project automates the creation of a URDF (Unified Robot Description Format) file directly from an Onshape CAD assembly, ensuring that the kinematic chain and geometry are perfectly synced.
 
+![CAD Assembly](img/CAD.png)
+
 ## 📁 Project Structure
 - `src/arm_description`: ROS 2 package containing URDFs, meshes, and launch files.
 - `src/onshape_robot`: Configuration and workspace for the `onshape-to-robot` tool.
@@ -48,6 +50,8 @@ To see the robot and control its 3 joints via sliders:
    ros2 launch arm_description display.launch.py model:=src/arm_description/urdf/robot_auto.urdf
    ```
 
+![RViz Visualization](img/Rviz.png)
+
 ## 🌍 Physics Simulation (Gazebo)
 To simulate the robot with gravity and physics:
 
@@ -61,6 +65,8 @@ To simulate the robot with gravity and physics:
    ros2 launch arm_gazebo gazebo.launch.py
    ```
 
+![Gazebo Simulation](img/Gazebo.png)
+
 ## 🕹️ Coordinated Motion Control
 To move the robot automatically using a Python script:
 
@@ -73,6 +79,9 @@ To move the robot automatically using a Python script:
    ```
    > [!NOTE]
    > The script will perform a home-to-target-to-home sequence. The script remains active to keep the ROS node alive; press **Ctrl + C** to terminate the script once the movement is done.
+
+### 🎥 Demo Video
+![RViz & Gazebo Demo](video/Rviz&Gazebo.mp4)
 
 ## ⛓️ Kinematic Chain
 The robot consists of:
